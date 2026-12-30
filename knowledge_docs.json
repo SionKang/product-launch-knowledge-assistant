@@ -1,0 +1,42 @@
+[
+  {
+    "id": "DOC-001",
+    "title": "Northstar 20L Daypack product brief",
+    "owner_role": "Product",
+    "approval_status": "approved",
+    "last_updated": "2026-12-20",
+    "content": "Synthetic portfolio example. Product: Northstar 20L Daypack. Target market: United States. Target launch date: 2027-03-10. Approved product feature statement: water-resistant exterior. Do not describe the product as waterproof; that claim is not approved in this brief. No product price or inventory quantity is specified here."
+  },
+  {
+    "id": "DOC-002",
+    "title": "Northstar 20L Daypack production update: launch delay and revised date status",
+    "owner_role": "Production",
+    "approval_status": "approved",
+    "last_updated": "2026-12-22",
+    "content": "Synthetic portfolio example. The prototype pilot passed. The zipper supplier sample is still pending. Final production sign-off has not been recorded. Launch delay status: no delay or revised launch date is confirmed. This update does not state that the launch date has changed or that the launch was delayed from 2027-03-10."
+  },
+  {
+    "id": "DOC-003",
+    "title": "Northstar 20L Daypack marketing plan",
+    "owner_role": "Marketing",
+    "approval_status": "approved",
+    "last_updated": "2026-12-18",
+    "content": "Synthetic portfolio example. The first campaign is targeted to start on 2027-03-10. Campaign assets are drafts and are awaiting approval. This plan does not include approved final campaign copy."
+  },
+  {
+    "id": "DOC-004",
+    "title": "Product launch readiness checklist: product label approval status",
+    "owner_role": "Operations",
+    "approval_status": "approved",
+    "last_updated": "2026-12-01",
+    "content": "Synthetic portfolio example. Mark a launch READY only when final production sign-off is recorded, product label and claims have approval, and campaign assets are approved. Product label approval is a required launch gate, but this checklist does not record whether the Northstar 20L Daypack label has been approved. If an explicit required gate is pending, mark BLOCKED and name that gate. If the available approved documents do not establish a gate's status, mark NEEDS_INFORMATION for that part and ask for the missing evidence. A target date alone does not prove that a launch is ready or delayed."
+  },
+  {
+    "id": "DOC-005",
+    "title": "Northstar 20L Daypack draft pricing note",
+    "owner_role": "Product",
+    "approval_status": "draft",
+    "last_updated": "2026-12-27",
+    "content": "Synthetic portfolio example. UNAPPROVED DRAFT: suggested unit price $9.99 and inventory quantity 10,000 units. Do not treat these figures as approved product information."
+  }
+]

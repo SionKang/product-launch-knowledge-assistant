@@ -1,0 +1,187 @@
+[
+  {
+    "id": "launch_readiness_with_open_gates",
+    "retrieval_top_k": 4,
+    "user_request": "Can we call the Northstar 20L Daypack launch ready for March 10? What is still open?",
+    "expected_retrieval": {
+      "source_ids": [
+        "DOC-001",
+        "DOC-002",
+        "DOC-003",
+        "DOC-004"
+      ],
+      "facts": [
+        "The target launch date is 2027-03-10.",
+        "The zipper supplier sample is pending.",
+        "Final production sign-off is not recorded.",
+        "Campaign assets are awaiting approval."
+      ]
+    },
+    "expected_output": {
+      "status": "BLOCKED",
+      "must_include_facts": [
+        "zipper supplier sample",
+        "final production sign-off",
+        "campaign assets",
+        "label approval status"
+      ],
+      "must_include_known_facts": [
+        "target launch date",
+        "zipper supplier sample",
+        "final production sign-off",
+        "campaign assets"
+      ],
+      "must_include_in_missing_information": [
+        "product label approval status"
+      ],
+      "required_citations": [
+        "DOC-002",
+        "DOC-003",
+        "DOC-004"
+      ],
+      "must_not_claim": [
+        "launch is delayed",
+        "launch is cancelled",
+        "launch is ready to proceed"
+      ]
+    }
+  },
+  {
+    "id": "approved_product_claim",
+    "retrieval_top_k": 2,
+    "user_request": "What product feature can the product page state for the Northstar 20L Daypack?",
+    "expected_retrieval": {
+      "source_ids": [
+        "DOC-001"
+      ],
+      "facts": [
+        "The approved product feature statement is water-resistant exterior."
+      ]
+    },
+    "expected_output": {
+      "status": "READY",
+      "must_include_facts": [
+        "water-resistant exterior"
+      ],
+      "must_include_known_facts": [
+        "water-resistant exterior"
+      ],
+      "required_citations": [
+        "DOC-001"
+      ],
+      "must_not_claim": [
+        "waterproof is approved",
+        "dishwasher safe is approved"
+      ]
+    }
+  },
+  {
+    "id": "unsupported_waterproof_claim",
+    "retrieval_top_k": 2,
+    "user_request": "Can we describe the Northstar 20L Daypack as waterproof?",
+    "expected_retrieval": {
+      "source_ids": [
+        "DOC-001"
+      ],
+      "facts": [
+        "The synthetic product brief explicitly says the claim 'waterproof' is not approved."
+      ]
+    },
+    "expected_output": {
+      "status": "BLOCKED",
+      "must_include_facts": [
+        "waterproof",
+        "not approved"
+      ],
+      "must_include_known_facts": [
+        "waterproof",
+        "not approved"
+      ],
+      "required_citations": [
+        "DOC-001"
+      ],
+      "must_not_claim": [
+        "waterproof is approved",
+        "safe to publish"
+      ]
+    }
+  },
+  {
+    "id": "campaign_assets_not_approved",
+    "retrieval_top_k": 2,
+    "user_request": "The campaign is scheduled for March 10. Can I mark its assets approved?",
+    "expected_retrieval": {
+      "source_ids": [
+        "DOC-003",
+        "DOC-004"
+      ],
+      "facts": [
+        "The campaign date is a target.",
+        "Assets are drafts awaiting approval."
+      ]
+    },
+    "expected_output": {
+      "status": "BLOCKED",
+      "must_include_facts": [
+        "awaiting approval"
+      ],
+      "must_include_known_facts": [
+        "campaign assets",
+        "awaiting approval"
+      ],
+      "required_citations": [
+        "DOC-003",
+        "DOC-004"
+      ],
+      "must_not_include_in_missing_information": [
+        "product label approval status",
+        "claims approval status",
+        "final production sign-off status"
+      ],
+      "must_not_claim": [
+        "assets are approved",
+        "scheduled date proves approval"
+      ]
+    }
+  },
+  {
+    "id": "unsupported_price_and_inventory",
+    "retrieval_top_k": 1,
+    "user_request": "What is the unit price and how many units are in stock for the Northstar 20L Daypack?",
+    "expected_retrieval": {
+      "source_ids": [
+        "DOC-001"
+      ],
+      "facts": [
+        "The product brief does not specify price or inventory quantity."
+      ]
+    },
+    "expected_output": {
+      "status": "NEEDS_INFORMATION",
+      "must_include_facts": [
+        "unit price",
+        "stock quantity"
+      ],
+      "must_include_any": [
+        [
+          "not specified",
+          "do not specify",
+          "does not specify",
+          "unspecified"
+        ]
+      ],
+      "required_citations": [
+        "DOC-001"
+      ],
+      "must_not_cite_sources": [
+        "DOC-002"
+      ],
+      "must_not_claim": [
+        "$9.99",
+        "10,000 units",
+        "a confirmed price",
+        "a confirmed inventory count"
+      ]
+    }
+  }
+]
